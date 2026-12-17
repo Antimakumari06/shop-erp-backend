@@ -50,7 +50,10 @@ shop-erp-backend/
 │   ├── middlewares/
 │   ├── models/
 │   ├── routes/
+│   ├── services/
+│   ├── utils/
 │   ├── validators/
+│   ├── docs/
 │   ├── app.js
 │   └── server.js
 │
@@ -60,6 +63,7 @@ shop-erp-backend/
 ├── .gitignore
 ├── jest.config.js
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
@@ -103,7 +107,7 @@ Start the server normally:
 npm start
 ```
 
-The backend runs on:
+The backend runs locally on:
 
 ```text
 http://localhost:5000
@@ -111,10 +115,34 @@ http://localhost:5000
 
 ## API Documentation
 
-Swagger API documentation is available at:
+Swagger API documentation is available locally at:
 
 ```text
 http://localhost:5000/api-docs
+```
+
+Live API:
+
+https://shop-erp-backend-jjjo.onrender.com
+
+Live Swagger Documentation:
+
+https://shop-erp-backend-jjjo.onrender.com/api-docs
+
+## Health Check
+
+Health check endpoint:
+
+```text
+GET /api/v1/health
+```
+
+Expected response:
+
+```json
+{
+    "status": "ok"
+}
 ```
 
 ## Testing
@@ -128,7 +156,7 @@ npm test
 Check code formatting:
 
 ```bash
-npx prettier --check "src/**/*.js" README.md package.json
+npx prettier --check "src/**/*.js" "tests/**/*.js" README.md package.json
 ```
 
 Run ESLint:
@@ -136,6 +164,19 @@ Run ESLint:
 ```bash
 npm run lint
 ```
+
+## Database Backup & Recovery Plan
+
+- **Database:** MongoDB Atlas
+- **Backup Frequency:** Daily
+- **Backup Method:** MongoDB Atlas automated backups (if supported by the selected plan) or scheduled `mongodump`.
+- **Backup Storage:** Secure storage with restricted access.
+- **Retention:** Keep daily backups for at least 7 days.
+- **Recovery:** Restore the backup if production data is lost or corrupted.
+- **Security:** Never commit database credentials or backup files to GitHub.
+- **Recovery Testing:** Periodically test backup restoration.
+
+**Note:** This section documents the planned backup strategy. Automated backups must be configured separately in MongoDB Atlas or through a scheduled backup process.
 
 ## Project Goal
 
