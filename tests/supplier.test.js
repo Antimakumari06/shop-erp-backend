@@ -19,7 +19,7 @@ describe('Supplier Model Tests', () => {
         await expect(
             Supplier.create({
                 name: 'XYZ Electronics',
-            })
+            }),
         ).rejects.toThrow();
     });
 });

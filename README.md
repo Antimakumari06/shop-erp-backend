@@ -1,5 +1,3 @@
-
-
 # Shop ERP Backend
 
 A RESTful backend API for a Shop Enterprise Resource Planning (ERP) system. It helps manage shop operations such as products, inventory, purchases, customers, invoices, payments, and business reports.
@@ -142,4 +140,3 @@ npm run lint
 ## Project Goal
 
 This project was developed as a practical backend learning project to understand REST API development, database integration, authentication, validation, error handling, inventory management, and automated testing.
-

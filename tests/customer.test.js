@@ -21,7 +21,7 @@ describe('Customer Model Tests', () => {
         await expect(
             Customer.create({
                 name: 'Amit Sharma',
-            })
+            }),
         ).rejects.toThrow();
     });
 
@@ -30,7 +30,7 @@ describe('Customer Model Tests', () => {
             Customer.create({
                 name: 'Amit Sharma',
                 phone: '12345',
-            })
+            }),
         ).rejects.toThrow();
     });
 });

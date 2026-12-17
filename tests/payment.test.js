@@ -56,7 +56,7 @@ describe('Payment Model Tests', () => {
         await expect(
             Payment.create({
                 amount: 1000,
-            })
+            }),
         ).rejects.toThrow();
     });
 });

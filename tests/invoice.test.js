@@ -42,7 +42,7 @@ describe('Invoice Model Tests', () => {
         await expect(
             Invoice.create({
                 grandTotal: 5000,
-            })
+            }),
         ).rejects.toThrow();
     });
 });

@@ -9,7 +9,6 @@ const Payment = require('../src/models/Payment');
 const Customer = require('../src/models/Customer');
 
 describe('Payment API Tests', () => {
-
     // TEST 1: Reject payment greater than remaining due
     test('Should reject payment greater than remaining due', async () => {
         const user = await User.create({
@@ -21,22 +20,24 @@ describe('Payment API Tests', () => {
 
         const token = jwt.sign(
             { id: user._id.toString(), role: user.role },
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
         );
 
         const invoice = await Invoice.create({
             invoiceNumber: 'INV-OVERPAY-001',
-            items: [{
-                product: '507f1f77bcf86cd799439011',
-                name: 'Test Laptop',
-                quantity: 1,
-                unitPrice: 1000,
-                costPrice: 500,
-                gstRate: 0,
-                taxableAmount: 1000,
-                gstAmount: 0,
-                lineTotal: 1000,
-            }],
+            items: [
+                {
+                    product: '507f1f77bcf86cd799439011',
+                    name: 'Test Laptop',
+                    quantity: 1,
+                    unitPrice: 1000,
+                    costPrice: 500,
+                    gstRate: 0,
+                    taxableAmount: 1000,
+                    gstAmount: 0,
+                    lineTotal: 1000,
+                },
+            ],
             subtotal: 1000,
             totalDiscount: 0,
             totalGST: 0,
@@ -59,7 +60,7 @@ describe('Payment API Tests', () => {
         expect(response.statusCode).toBe(400);
         expect(response.body.success).toBe(false);
         expect(response.body.message).toBe(
-            'Payment cannot exceed remaining balance'
+            'Payment cannot exceed remaining balance',
         );
 
         const updatedInvoice = await Invoice.findById(invoice._id);
@@ -72,7 +73,6 @@ describe('Payment API Tests', () => {
         expect(paymentCount).toBe(0);
     });
 
-
     // TEST 2: Successful payment
     test('Should successfully collect payment and update invoice balance', async () => {
         const user = await User.create({
@@ -84,22 +84,24 @@ describe('Payment API Tests', () => {
 
         const token = jwt.sign(
             { id: user._id.toString(), role: user.role },
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
         );
 
         const invoice = await Invoice.create({
             invoiceNumber: 'INV-SUCCESS-001',
-            items: [{
-                product: '507f1f77bcf86cd799439011',
-                name: 'Payment Test Laptop',
-                quantity: 1,
-                unitPrice: 500,
-                costPrice: 300,
-                gstRate: 0,
-                taxableAmount: 500,
-                gstAmount: 0,
-                lineTotal: 500,
-            }],
+            items: [
+                {
+                    product: '507f1f77bcf86cd799439011',
+                    name: 'Payment Test Laptop',
+                    quantity: 1,
+                    unitPrice: 500,
+                    costPrice: 300,
+                    gstRate: 0,
+                    taxableAmount: 500,
+                    gstAmount: 0,
+                    lineTotal: 500,
+                },
+            ],
             subtotal: 500,
             totalDiscount: 0,
             totalGST: 0,
@@ -137,7 +139,6 @@ describe('Payment API Tests', () => {
         expect(payment.paymentMode).toBe('cash');
     });
 
-
     // TEST 3: Customer due amount update
     test('Should decrease customer due amount after successful payment', async () => {
         const user = await User.create({
@@ -149,7 +150,7 @@ describe('Payment API Tests', () => {
 
         const token = jwt.sign(
             { id: user._id.toString(), role: user.role },
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
         );
 
         const customer = await Customer.create({
@@ -161,17 +162,19 @@ describe('Payment API Tests', () => {
         const invoice = await Invoice.create({
             invoiceNumber: 'INV-CUSTOMER-DUE-001',
             customer: customer._id,
-            items: [{
-                product: '507f1f77bcf86cd799439011',
-                name: 'Customer Due Test Laptop',
-                quantity: 1,
-                unitPrice: 500,
-                costPrice: 300,
-                gstRate: 0,
-                taxableAmount: 500,
-                gstAmount: 0,
-                lineTotal: 500,
-            }],
+            items: [
+                {
+                    product: '507f1f77bcf86cd799439011',
+                    name: 'Customer Due Test Laptop',
+                    quantity: 1,
+                    unitPrice: 500,
+                    costPrice: 300,
+                    gstRate: 0,
+                    taxableAmount: 500,
+                    gstAmount: 0,
+                    lineTotal: 500,
+                },
+            ],
             subtotal: 500,
             totalDiscount: 0,
             totalGST: 0,
@@ -201,5 +204,4 @@ describe('Payment API Tests', () => {
         expect(updatedInvoice.amountPaid).toBe(200);
         expect(updatedInvoice.balanceDue).toBe(300);
     });
-
 });

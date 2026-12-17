@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 const app = require('../src/app');
@@ -19,7 +18,7 @@ describe('Report API Role Authorization Tests', () => {
                 role: user.role,
             },
             process.env.JWT_SECRET,
-            { expiresIn: '1h' }
+            { expiresIn: '1h' },
         );
 
         const response = await request(app)
@@ -29,7 +28,7 @@ describe('Report API Role Authorization Tests', () => {
         expect(response.statusCode).toBe(403);
         expect(response.body.success).toBe(false);
         expect(response.body.message).toBe(
-            'You are not authorized to perform this action'
+            'You are not authorized to perform this action',
         );
     });
 });

@@ -34,7 +34,7 @@ describe('StockMovement Model Tests', () => {
         await expect(
             StockMovement.create({
                 quantity: 5,
-            })
+            }),
         ).rejects.toThrow();
     });
 });

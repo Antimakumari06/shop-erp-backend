@@ -27,7 +27,7 @@ describe('Product Model Tests', () => {
         await expect(
             Product.create({
                 name: 'Mobile',
-            })
+            }),
         ).rejects.toThrow();
     });
 });

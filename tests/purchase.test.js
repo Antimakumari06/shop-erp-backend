@@ -44,7 +44,7 @@ describe('Purchase Model Tests', () => {
         await expect(
             Purchase.create({
                 totalAmount: 5000,
-            })
+            }),
         ).rejects.toThrow();
     });
 });

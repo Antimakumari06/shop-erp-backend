@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 
@@ -9,10 +8,8 @@ const Invoice = require('../src/models/Invoice');
 const StockMovement = require('../src/models/StockMovement');
 
 describe('Invoice API Tests', () => {
-
     // TEST 1: Insufficient stock rollback
     test('Should reject insufficient stock and rollback all stock changes', async () => {
-
         // Create cashier user
         const user = await User.create({
             name: 'Invoice Test Cashier',
@@ -28,7 +25,7 @@ describe('Invoice API Tests', () => {
                 role: user.role,
             },
             process.env.JWT_SECRET,
-            { expiresIn: '1h' }
+            { expiresIn: '1h' },
         );
 
         // Create first product
@@ -86,10 +83,8 @@ describe('Invoice API Tests', () => {
         expect(await StockMovement.countDocuments()).toBe(movementCountBefore);
     });
 
-
     // TEST 2: Successful invoice creation
     test('Should create invoice, reduce stock and create stock movement', async () => {
-
         // Create cashier user
         const user = await User.create({
             name: 'Success Invoice Cashier',
@@ -105,7 +100,7 @@ describe('Invoice API Tests', () => {
                 role: user.role,
             },
             process.env.JWT_SECRET,
-            { expiresIn: '1h' }
+            { expiresIn: '1h' },
         );
 
         // Create product
@@ -133,7 +128,6 @@ describe('Invoice API Tests', () => {
                     },
                 ],
             });
-
 
         // Check API response
         expect(response.statusCode).toBe(201);
@@ -164,14 +158,14 @@ describe('Invoice API Tests', () => {
         // Check database counts
         expect(await Invoice.countDocuments()).toBe(invoiceCountBefore + 1);
 
-        expect(await StockMovement.countDocuments()).toBe(movementCountBefore + 1);
+        expect(await StockMovement.countDocuments()).toBe(
+            movementCountBefore + 1,
+        );
     });
-
 });
 
 // TEST 3: GST and Grand Total Calculation Test
 test('Should calculate GST and grand total correctly', async () => {
-
     // Step 1: Create cashier user
     const user = await User.create({
         name: 'GST Test Cashier',
@@ -187,7 +181,7 @@ test('Should calculate GST and grand total correctly', async () => {
             role: user.role,
         },
         process.env.JWT_SECRET,
-        { expiresIn: '1h' }
+        { expiresIn: '1h' },
     );
 
     // Step 3: Create product with 18% GST
@@ -239,7 +233,7 @@ test('Should cancel invoice and restore product stock', async () => {
     // Step 2: Generate manager authentication token
     const token = jwt.sign(
         { id: manager._id.toString(), role: manager.role },
-        process.env.JWT_SECRET
+        process.env.JWT_SECRET,
     );
 
     // Step 3: Create product with 10 stock

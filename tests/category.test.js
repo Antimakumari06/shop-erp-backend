@@ -16,7 +16,7 @@ describe('Category Model Tests', () => {
         await expect(
             Category.create({
                 description: 'No category name',
-            })
+            }),
         ).rejects.toThrow();
     });
 });

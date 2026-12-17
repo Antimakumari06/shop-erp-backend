@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 
@@ -12,7 +11,6 @@ const Product = require('../src/models/Product');
 
 describe('Product API Tests', () => {
     test('Should reject duplicate SKU with 409 Conflict', async () => {
-
         // Step 1: Create manager user
         const user = await User.create({
             name: 'Product Test Manager',
@@ -27,7 +25,7 @@ describe('Product API Tests', () => {
                 id: user._id.toString(),
                 role: user.role,
             },
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
         );
 
         // Step 3: Create first product
@@ -52,9 +50,7 @@ describe('Product API Tests', () => {
         // Step 5: Check response
         expect(response.statusCode).toBe(409);
         expect(response.body.success).toBe(false);
-        expect(response.body.message).toBe(
-            'Duplicate value already exists'
-        );
+        expect(response.body.message).toBe('Duplicate value already exists');
 
         // Step 6: Verify only one product exists
         const productCount = await Product.countDocuments({

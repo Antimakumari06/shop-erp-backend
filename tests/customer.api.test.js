@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 
@@ -12,7 +11,6 @@ const Customer = require('../src/models/Customer');
 
 describe('Customer API Tests', () => {
     test('Should reject duplicate phone with 409 Conflict', async () => {
-
         // Step 1: Create cashier user
         const user = await User.create({
             name: 'Customer Test Cashier',
@@ -27,7 +25,7 @@ describe('Customer API Tests', () => {
                 id: user._id.toString(),
                 role: user.role,
             },
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
         );
 
         // Step 3: Create first customer
@@ -49,7 +47,7 @@ describe('Customer API Tests', () => {
         expect(response.statusCode).toBe(409);
         expect(response.body.success).toBe(false);
         expect(response.body.message).toBe(
-            'Customer with this phone already exists'
+            'Customer with this phone already exists',
         );
 
         // Step 6: Verify only one customer exists

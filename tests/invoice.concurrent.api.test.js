@@ -1,4 +1,3 @@
-
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 
@@ -10,7 +9,6 @@ const Invoice = require('../src/models/Invoice');
 
 describe('Concurrent Invoice API Tests', () => {
     test('Should prevent negative stock during concurrent invoices', async () => {
-
         // Step 1: Create manager user
         const user = await User.create({
             name: 'Concurrent Test Manager',
@@ -25,7 +23,7 @@ describe('Concurrent Invoice API Tests', () => {
                 id: user._id.toString(),
                 role: user.role,
             },
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET,
         );
 
         // Step 3: Create product with stock 5
@@ -66,11 +64,11 @@ describe('Concurrent Invoice API Tests', () => {
         const responses = [responseA, responseB];
 
         const successfulResponses = responses.filter(
-            (response) => response.statusCode === 201
+            (response) => response.statusCode === 201,
         );
 
         const failedResponses = responses.filter(
-            (response) => response.statusCode === 400
+            (response) => response.statusCode === 400,
         );
 
         expect(successfulResponses).toHaveLength(1);
